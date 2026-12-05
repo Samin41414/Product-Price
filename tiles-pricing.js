@@ -28,8 +28,11 @@ window.calcPricing = function (p, cat) {
     const bank = fob * dflt(p.bankPct, 1.5) / 100;                       // LC / TT / inspection
     const base = cif + customs + importTax + cnf + trans + store + bank; // landed cost per SFT
     const profit = base * pM / 100, commission = base * cM / 100;
-    return { fobSft: fob, freightSft: freight, ins, cif, customsSft: customs, importTaxSft: importTax, cnf, trans, store, bank,
-        transport: cnf + trans + store + bank, base, profit, commission, final: base + profit + commission };
+    return {
+        fobSft: fob, freightSft: freight, ins, cif, customsSft: customs, importTaxSft: importTax,
+        cnf, trans, store, bank, transport: cnf + trans + store + bank,
+        base, profit, commission, final: base + profit + commission
+    };
 };
 
 window.renderTilesBackTable = function (cat, isPdf) {
