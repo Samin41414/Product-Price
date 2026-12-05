@@ -46,7 +46,21 @@
         return 0;
     }
 
+    // Default-layout categories (e.g. Wild Nature Stone Composite): the supplier price is EXW USD / PC,
+    // so EXW USD / SQM is always derived from it:  USD/SQM = USD per PC ÷ (1 PCS SQM)
+    window.syncPcPrice = function (p, cat) {
+        if (!p || !cat || cat.layout) return;
+        const pc = num(p.pricePc), sq = num(p.sqm);
+        if (pc > 0 && sq > 0) p.priceSqm = pc / sq;
+    };
+    window.syncModalPrice = function () {
+        const pc = parseFloat((document.getElementById("pPricePc") || {}).value), sq = parseFloat((document.getElementById("pSqm") || {}).value);
+        const out = document.getElementById("pPriceSqm");
+        if (out && pc > 0 && sq > 0) out.value = (pc / sq).toFixed(4);
+    };
+
     window.calcPricing = function (p, cat) {
+        window.syncPcPrice(p, cat);
         const d = window.dutyOf(cat);
         const pM = num(window.profitMargin), cM = num(window.commissionMargin), rate = num(window.usdRate) || 124;
         const isTiles = cat && cat.layout === "tiles";
