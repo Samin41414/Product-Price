@@ -256,7 +256,7 @@
 
                     <!-- BACK TABLE -->
                     <div class="bg-white border border-slate-200 rounded-3xl shadow-md overflow-hidden print-card">
-                        <p class="sm:hidden no-print px-4 pt-3 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-arrows-left-right mr-1"></i>Table ta left-right swipe kore dekho</p>
+                        <p class="sm:hidden no-print px-4 pt-3 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-arrows-left-right mr-1"></i>Swipe the table left or right to see all columns</p>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left text-xs text-slate-800 print-table">
                                 <thead class="bg-slate-900 text-slate-200 font-bold border-b border-slate-800 uppercase tracking-wider text-[11px]" id="backTableHead">
@@ -309,7 +309,7 @@
                     <h4 class="text-xs font-black text-sky-900 flex items-center gap-2">
                         <i class="fa-solid fa-download text-sky-600"></i> Export & Save Data to Laptop
                     </h4>
-                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">Page-e ja kichu model, price ba category update korechen oita .json file hisebe laptop-e download kore rakhun.</p>
+                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">Download every model, price and category you have updated on this page as a .json file to your computer.</p>
                     <button onclick="exportDataBackup()" class="mt-1 w-full bg-[#002B49] hover:bg-slate-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
                         <i class="fa-solid fa-floppy-disk text-amber-400"></i> Save / Export Backup File
                     </button>
@@ -318,7 +318,7 @@
                     <h4 class="text-xs font-black text-amber-900 flex items-center gap-2">
                         <i class="fa-solid fa-upload text-amber-600"></i> Load / Restore Backup File
                     </h4>
-                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">Laptop-e age save kora backup .json file ekhan theke upload korlei shob data restore hoye jabe.</p>
+                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">Upload a previously saved backup .json file here to restore all of your data.</p>
                     <input type="file" id="importFileInput" accept=".json" onchange="importDataBackup(event)" class="hidden">
                     <button onclick="document.getElementById('importFileInput').click()" class="mt-1 w-full bg-white hover:bg-amber-100/50 text-amber-900 border border-amber-200 text-xs font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
                         <i class="fa-solid fa-folder-open text-amber-600"></i> Load Backup File
@@ -350,19 +350,19 @@
                     <button onclick="acChoose('manual')" class="text-left bg-slate-50 hover:bg-white border border-slate-200 hover:border-sky-500 rounded-2xl p-5 transition shadow-sm group">
                         <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-[#002B49] group-hover:text-amber-400 text-slate-700 flex items-center justify-center mb-3 transition"><i class="fa-solid fa-keyboard"></i></div>
                         <div class="text-sm font-black text-slate-900">Manually</div>
-                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Category-r nam likhe nijer haate model add korbo.</p>
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Enter a category name and add the models manually.</p>
                     </button>
                     <button onclick="acChoose('auto')" class="text-left bg-amber-50/60 hover:bg-white border border-amber-200 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm group">
                         <div class="w-10 h-10 rounded-xl bg-amber-100 group-hover:bg-[#002B49] group-hover:text-amber-400 text-amber-700 flex items-center justify-center mb-3 transition"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                         <div class="text-sm font-black text-slate-900">Auto (from picture)</div>
-                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Quotation-er picture dao. Table-er column, product ar price nijei boshe jabe.</p>
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Upload a picture of the quotation. The table columns, products and prices are filled in automatically.</p>
                     </button>
                 </div>
             </div>
 
             <!-- Step 2: upload -->
             <div id="acStep2" class="hidden space-y-4">
-                <p class="text-xs font-semibold text-slate-600">Quotation-er picture (ba PDF) add koro. Ekadhik page thakle shob gula ek-shathe add koro.</p>
+                <p class="text-xs font-semibold text-slate-600">Add a picture (or PDF) of the quotation. If it has several pages, add them all together.</p>
                 <input type="file" id="acFileInput" accept="image/*,application/pdf" multiple onchange="acHandleFiles(event)" class="hidden">
                 <button onclick="document.getElementById('acFileInput').click()" class="w-full border-2 border-dashed border-slate-300 hover:border-amber-500 hover:bg-amber-50/40 rounded-2xl py-6 text-xs font-bold text-slate-600 transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-image text-amber-600"></i> Add Pictures / PDF
@@ -371,14 +371,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                         <label class="block font-bold text-slate-800 mb-1">Category name (optional)</label>
-                        <input type="text" id="acCatNameHint" placeholder="Khali rakhle picture theke nibe" class="w-full bg-slate-50 border border-slate-300 p-2.5 rounded-xl text-slate-900 font-medium">
+                        <input type="text" id="acCatNameHint" placeholder="Leave blank to detect it from the picture" class="w-full bg-slate-50 border border-slate-300 p-2.5 rounded-xl text-slate-900 font-medium">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-800 mb-1">Anthropic API key</label>
                         <input type="password" id="acKeyInput" placeholder="sk-ant-..." autocomplete="off" class="w-full bg-slate-50 border border-slate-300 p-2.5 rounded-xl text-slate-900 font-medium">
                     </div>
                 </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Picture porar jonno Claude API lage, tai key ekbar-i dite hobe (console.anthropic.com theke neo). Key sudhu ei browser-e save thake, backup ba cloud data-te jay na. Proti quotation porate shamanno API charge kate.</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Reading the picture requires a Claude API key, which you only need to enter once (get it from console.anthropic.com). The key is saved only in this browser and is never included in backups or cloud data. Each quotation incurs a small API charge.</p>
                 <div class="flex justify-between gap-2.5 pt-3 border-t border-slate-100">
                     <button onclick="acShowStep(1)" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">Back</button>
                     <button id="acReadBtn" onclick="acReadQuotation()" class="px-5 py-2.5 bg-[#002B49] hover:bg-slate-800 text-white font-extrabold rounded-xl text-xs transition shadow-md flex items-center gap-2">
@@ -1077,21 +1077,13 @@
                     <th class="py-3 px-2 text-center align-middle w-20">1 PCS SQM</th>
                     <th class="py-3 px-2 text-center align-middle w-20">MOQ M2</th>
                     <th class="py-3 px-2 text-center align-middle min-w-[110px]">EXW/SQM</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[110px]">EXW/SFT</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[100px]">FREIGHT COST</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[110px]">CUSTOMS, VAT, TAX</th>
-                    ${imp ? '<th class="py-3 px-2 text-center align-middle min-w-[100px]">IMPORT TAX</th>' : ''}
-                    <th class="py-3 px-2 text-center align-middle min-w-[100px]">TRANSPORT COST</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[110px]">BASE / SFT</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[110px] text-amber-300 font-black bg-amber-950/40">PROFIT</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[110px] text-indigo-300 font-black bg-indigo-950/40">COMMISSION</th>
-                    <th class="py-3 px-2 text-center align-middle min-w-[130px] text-emerald-300 font-black bg-emerald-950/50">PRODUCT PRICE</th>
+                    ${costHeads(currentCat)}
                     ${!isPdf ? '<th class="py-3 px-2 text-center align-middle no-print w-20">Actions</th>' : ''}
                 </tr>
             `;
 
             if (!currentCat || !currentCat.products || currentCat.products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${(isPdf ? 14 : 15) + (imp ? 1 : 0)}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${30}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
                 return;
             }
 
@@ -1118,15 +1110,7 @@
                     <td class="py-2.5 px-2 text-center align-middle font-mono text-slate-600">${parseFloat(p.sqm || 0).toFixed(2)}</td>
                     <td class="py-2.5 px-2 text-center align-middle font-mono text-slate-600">${parseFloat(p.moq || 0).toFixed(2)}</td>
                     <td class="py-2.5 px-2 text-center align-middle font-mono">${formatDualCurrency(priceSqmUsd, 'm²')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-sky-50/30">${formatDualCurrency(baseSftUsd, 'SFT')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.freightCost || 1100).toFixed(2)}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effCustomsRate(p, currentCat).toFixed(2)}%</td>
-                    ${imp ? `<td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effImportRate(p, currentCat).toFixed(2)}%<span class="block text-[10px] text-slate-500 font-semibold">$${cr.importTaxSft.toFixed(3)} / SFT</span></td>` : ""}
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.transportCost || 0.40).toFixed(2)}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono">${formatDualCurrency(computedBaseSft, 'SFT')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-amber-50/70">${formatDualCurrency(profitUsd, 'SFT', 'profit')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-indigo-50/70">${formatDualCurrency(commissionUsd, 'SFT', 'commission')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-emerald-100/80 border-l border-r border-emerald-200">${formatDualCurrency(finalSftUsd, 'SFT', 'final')}</td>
+                    ${costCells(cr, currentCat, p)}
                     ${!isPdf ? `
                     <td class="py-2.5 px-2 text-center align-middle no-print">
                         <div class="flex items-center justify-center gap-1">
@@ -1292,19 +1276,12 @@
                     ${th("QUANTITY PCS/20GP", "min-w-[90px]")}
                     ${th("FOB QINGDAO USD/PCS", "min-w-[110px]")}
                     ${th("TOTAL AMOUNT", "min-w-[110px]")}
-                    ${th("FREIGHT COST", "min-w-[90px]")}
-                    ${th("CUSTOMS, VAT, TAX", "min-w-[100px]")}
-                    ${imp ? th("IMPORT TAX", "min-w-[90px]") : ""}
-                    ${th("TRANSPORT COST", "min-w-[90px]")}
-                    ${th("BASE / SFT", "min-w-[110px]")}
-                    ${th("PROFIT", "min-w-[110px] text-amber-300 font-black bg-amber-950/40")}
-                    ${th("COMMISSION", "min-w-[110px] text-indigo-300 font-black bg-indigo-950/40")}
-                    ${th("PRODUCT PRICE", "min-w-[130px] text-emerald-300 font-black bg-emerald-950/50")}
+                    ${costHeads(cat)}
                     ${!isPdf ? '<th class="py-3 px-2 text-center align-middle no-print w-20">Actions</th>' : ''}
                 </tr>
             `;
             if (!cat.products || cat.products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${(isPdf ? 15 : 16) + (imp ? 1 : 0)}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${30}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
                 return;
             }
             const query = (document.getElementById("backDetailSearchInput")?.value || "").toLowerCase();
@@ -1336,14 +1313,7 @@
                     <td class="${tdc}">${p.qty}</td>
                     <td class="${tdc} font-bold text-slate-800">$${pricePc.toFixed(2)}</td>
                     <td class="${tdc}">${money(totalAmount)}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.freightCost || 1100).toFixed(2)}<span class="block text-[10px] text-slate-500 font-semibold">$${cr.freightSft.toFixed(3)} / SFT</span></td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effCustomsRate(p, cat).toFixed(2)}%<span class="block text-[10px] text-slate-500 font-semibold">$${cr.customsSft.toFixed(3)} / SFT</span></td>
-                    ${imp ? `<td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effImportRate(p, cat).toFixed(2)}%<span class="block text-[10px] text-slate-500 font-semibold">$${cr.importTaxSft.toFixed(3)} / SFT</span></td>` : ""}
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.transportCost || 0.40).toFixed(2)}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono">${formatDualCurrency(computedBaseSft, 'SFT')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-amber-50/70">${formatDualCurrency(profitUsd, 'SFT', 'profit')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-indigo-50/70">${formatDualCurrency(commissionUsd, 'SFT', 'commission')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-emerald-100/80 border-l border-r border-emerald-200">${formatDualCurrency(finalSftUsd, 'SFT', 'final')}</td>
+                    ${costCells(cr, cat, p)}
                     ${!isPdf ? `
                     <td class="py-2.5 px-2 text-center align-middle no-print">
                         <div class="flex items-center justify-center gap-1">
@@ -1471,7 +1441,7 @@ Rules:
             ev.target.value = "";
             acSetError("");
             for (const f of files) {
-                if (window.acFiles.length >= 8) { acSetError("Maximum 8 ta picture/PDF add kora jay."); break; }
+                if (window.acFiles.length >= 8) { acSetError("You can add a maximum of 8 pictures/PDFs."); break; }
                 try {
                     if (f.type === "application/pdf") {
                         if (f.size > 20 * 1024 * 1024) { acSetError(f.name + " onek boro (max 20MB)."); continue; }
@@ -1480,7 +1450,7 @@ Rules:
                         const url = await acResizeImage(f);
                         window.acFiles.push({ name: f.name, kind: "image", b64: url.split(",")[1], preview: url });
                     }
-                } catch (e) { acSetError(f.name + " porte parlam na. JPG/PNG/PDF diye try koro."); }
+                } catch (e) { acSetError(f.name + " could not be read. Please try a JPG, PNG or PDF."); }
             }
             acRenderFiles();
         };
@@ -1496,11 +1466,11 @@ Rules:
 
         function acParseJson(text) {
             const a = text.indexOf("{"), b = text.lastIndexOf("}");
-            if (a === -1 || b <= a) throw new Error("Answer-e table paoa jay nai.");
+            if (a === -1 || b <= a) throw new Error("No table was found in the answer.");
             return JSON.parse(text.slice(a, b + 1));
         }
         function acNormalize(raw) {
-            if (!raw || !Array.isArray(raw.columns) || !raw.columns.length) throw new Error("Table-er column paoa jay nai.");
+            if (!raw || !Array.isArray(raw.columns) || !raw.columns.length) throw new Error("No table columns were found.");
             const used = new Set();
             const columns = raw.columns.map((c, i) => {
                 let key = String((c && c.key) || ("col" + (i + 1))); const base = key; let n = 2;
@@ -1514,7 +1484,7 @@ Rules:
                 raw.columns.forEach((c, i) => { const v = r[c.key]; o[columns[i].key] = (v === undefined || v === null) ? "" : v; });
                 return o;
             });
-            if (!rows.length) throw new Error("Kono product row paoa jay nai.");
+            if (!rows.length) throw new Error("No product rows were found.");
             columns.forEach(c => delete c._orig);
             return {
                 categoryName: String(raw.categoryName || "").trim(),
@@ -1527,9 +1497,9 @@ Rules:
 
         window.acReadQuotation = async function() {
             acSetError("");
-            if (!window.acFiles.length) { acSetError("Age ekta picture ba PDF add koro."); return; }
+            if (!window.acFiles.length) { acSetError("Please add a picture or PDF first."); return; }
             const key = $("acKeyInput").value.trim();
-            if (!key) { acSetError("Anthropic API key dao."); return; }
+            if (!key) { acSetError("Please enter your Anthropic API key."); return; }
             localStorage.setItem("ask_ai_api_key", key);
             const btn = $("acReadBtn"), txt = $("acReadBtnText");
             btn.disabled = true; btn.classList.add("opacity-70"); txt.textContent = "Reading quotation... (30-60 sec)";
@@ -1553,7 +1523,7 @@ Rules:
                 acRenderPreview();
                 acShowStep(3);
             } catch (e) {
-                acSetError("Quotation porte parlam na: " + e.message);
+                acSetError("Could not read the quotation: " + e.message);
             } finally {
                 btn.disabled = false; btn.classList.remove("opacity-70"); txt.textContent = "Read Quotation";
             }
@@ -1582,14 +1552,14 @@ Rules:
                     <div><label class="${lbl}">1 PCS SQM column</label><select id="acSqmKey" onchange="acToggleArea()" class="${cls}">${colOpts(r.sqmKey)}</select></div>
                     <div id="acAreaWrap" class="hidden"><label class="${lbl}">Area per piece (m²)</label><input type="number" step="0.0001" id="acArea" placeholder="e.g. 0.72" class="${cls}"></div>
                 </div>
-                <p class="text-[11px] text-slate-500 font-medium">${r.rows.length} ta row paoa gese${r.currency ? " · quotation-er currency: <b>" + escHtml(r.currency) + "</b> (price-ta USD hishebe dhora hobe)" : ""}. Upor-er column mapping thik na hole bodle nao.</p>
+                <p class="text-[11px] text-slate-500 font-medium">${r.rows.length} rows found${r.currency ? " · quotation currency: <b>" + escHtml(r.currency) + "</b> (prices will be treated as USD)" : ""}. If the column mapping above is wrong, change it.</p>
                 <div class="overflow-x-auto border border-slate-200 rounded-2xl max-h-72">
                     <table class="w-full text-left text-[11px] text-slate-800">
                         <thead class="bg-slate-900 text-slate-200 font-bold sticky top-0"><tr>${r.columns.map(c => `<th class="p-2 whitespace-nowrap">${escHtml(c.label)}</th>`).join("")}</tr></thead>
                         <tbody class="divide-y divide-slate-100">${shown.map(row => `<tr>${r.columns.map(c => `<td class="p-2 whitespace-nowrap">${escHtml(row[c.key])}</td>`).join("")}</tr>`).join("")}</tbody>
                     </table>
                 </div>
-                ${r.rows.length > shown.length ? `<p class="text-[11px] text-slate-400">Preview-te prothom ${shown.length} ta row dekhano hoyeche, create korle shob row add hobe.</p>` : ""}
+                ${r.rows.length > shown.length ? `<p class="text-[11px] text-slate-400">Showing the first ${shown.length} rows in the preview; all rows are added when you create the category.</p>` : ""}
             `;
             acToggleArea();
         };
@@ -1617,7 +1587,7 @@ Rules:
         window.acCreate = function() {
             const r = window.acResult; if (!r) return;
             const name = $("acCatName").value.trim();
-            if (!name) { acSetError("Category-r nam dao."); return; }
+            if (!name) { acSetError("Please enter a category name."); return; }
             let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "category";
             const base = id; let n = 2;
             while (window.categoryData.some(c => c.id === id)) id = base + "-" + (n++);
@@ -1630,8 +1600,8 @@ Rules:
                 priceUnit: $("acUnit").value, areaPerPc: parseFloat($("acArea").value) || 0,
                 products: []
             };
-            if (!cat.priceKey) { acSetError("Price column select koro, na hole price hishab hobe na."); return; }
-            if (cat.priceUnit === "pc" && !cat.sqmKey && !(cat.areaPerPc > 0)) { acSetError("Price per PC hole '1 PCS SQM' column select koro ba area per piece (m²) dao."); return; }
+            if (!cat.priceKey) { acSetError("Please select the price column, otherwise the price cannot be calculated."); return; }
+            if (cat.priceUnit === "pc" && !cat.sqmKey && !(cat.areaPerPc > 0)) { acSetError("For price per PC, select the '1 PCS SQM' column or enter the area per piece (m²)."); return; }
             cat.products = r.rows.map(row => acBuildProduct(cat, row));
             window.categoryData.push(cat);
             window.activeCategoryId = id;
@@ -1669,18 +1639,11 @@ Rules:
                 <tr>
                     ${th("#", "w-8")}
                     ${cat.columns.map(c => th(escHtml(c.label), "min-w-[80px]")).join("")}
-                    ${th("FOB / SFT", "min-w-[110px]")}
-                    ${th("CUSTOMS, VAT, TAX", "min-w-[100px]")}
-                    ${imp ? th("IMPORT TAX", "min-w-[90px]") : ""}
-                    ${th("TRANSPORT COST", "min-w-[90px]")}
-                    ${th("BASE / SFT", "min-w-[110px]")}
-                    ${th("PROFIT", "min-w-[110px] text-amber-300 font-black bg-amber-950/40")}
-                    ${th("COMMISSION", "min-w-[110px] text-indigo-300 font-black bg-indigo-950/40")}
-                    ${th("PRODUCT PRICE", "min-w-[130px] text-emerald-300 font-black bg-emerald-950/50")}
+                    ${costHeads(cat)}
                     ${!isPdf ? '<th class="py-3 px-2 text-center align-middle no-print w-20">Actions</th>' : ''}
                 </tr>`;
             if (!cat.products || cat.products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${cat.columns.length + 11}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${cat.columns.length + 14}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
                 return;
             }
             const query = (document.getElementById("backDetailSearchInput")?.value || "").toLowerCase();
@@ -1697,14 +1660,7 @@ Rules:
                 tr.innerHTML = `
                     <td class="${tdc} font-medium">${count}</td>
                     ${cat.columns.map(c => `<td class="${tdc}">${escHtml((p.data || {})[c.key])}</td>`).join("")}
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-sky-50/30">${formatDualCurrency(cr.fobSft, 'SFT')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effCustomsRate(p, cat).toFixed(2)}%${sub}$${cr.customsSft.toFixed(3)} / SFT</span></td>
-                    ${imp ? `<td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effImportRate(p, cat).toFixed(2)}%${sub}$${cr.importTaxSft.toFixed(3)} / SFT</span></td>` : ""}
-                    <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.transportCost || 0.40).toFixed(2)}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono">${formatDualCurrency(cr.base, 'SFT')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-amber-50/70">${formatDualCurrency(cr.profit, 'SFT', 'profit')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-indigo-50/70">${formatDualCurrency(cr.commission, 'SFT', 'commission')}</td>
-                    <td class="py-2.5 px-2 text-center align-middle font-mono bg-emerald-100/80 border-l border-r border-emerald-200">${formatDualCurrency(cr.final, 'SFT', 'final')}</td>
+                    ${costCells(cr, cat, p)}
                     ${!isPdf ? `
                     <td class="py-2.5 px-2 text-center align-middle no-print">
                         <div class="flex items-center justify-center gap-1">
@@ -1736,19 +1692,12 @@ Rules:
                     ${th("INSTALL WIDTH (MM)", "min-w-[70px]")}
                     ${th("LENGTH (M)", "min-w-[55px]")}
                     ${th("FOB PRICE /PCS (40HQ)", "min-w-[85px]")}
-                    ${th("FREIGHT COST", "min-w-[90px]")}
-                    ${th("CUSTOMS, VAT, TAX", "min-w-[100px]")}
-                    ${imp ? th("IMPORT TAX", "min-w-[90px]") : ""}
-                    ${th("TRANSPORT COST", "min-w-[90px]")}
-                    ${th("BASE / SFT", "min-w-[110px]")}
-                    ${th("PROFIT", "min-w-[110px] text-amber-300 font-black bg-amber-950/40")}
-                    ${th("COMMISSION", "min-w-[110px] text-indigo-300 font-black bg-indigo-950/40")}
-                    ${th("PRODUCT PRICE", "min-w-[130px] text-emerald-300 font-black bg-emerald-950/50")}
+                    ${costHeads(cat)}
                     ${!isPdf ? '<th class="py-3 px-2 text-center align-middle no-print w-20">Actions</th>' : ''}
                 </tr>
             `;
             if (!cat.products || cat.products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${(isPdf ? 20 : 21) + (imp ? 1 : 0)}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${34}" class="p-8 text-center text-slate-400 font-medium">No models added in this category yet.</td></tr>`;
                 return;
             }
             const query = (document.getElementById("backDetailSearchInput")?.value || "").toLowerCase();
@@ -1783,14 +1732,7 @@ Rules:
                         <td class="${tdc}">${p.widthMm ?? ""}</td>
                         <td class="${tdc}">${p.lengthM ?? ""}M</td>
                         <td class="${tdc} font-bold text-slate-800">$${pricePc.toFixed(2)}</td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.freightCost || 1100).toFixed(2)}${sub}$${cr.freightSft.toFixed(3)} / SFT</span></td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effCustomsRate(p, cat).toFixed(2)}%${sub}$${cr.customsSft.toFixed(3)} / SFT</span></td>
-                        ${imp ? `<td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">${effImportRate(p, cat).toFixed(2)}%<span class="block text-[10px] text-slate-500 font-semibold">$${cr.importTaxSft.toFixed(3)} / SFT</span></td>` : ""}
-                        <td class="py-2.5 px-2 text-center align-middle font-mono text-xs font-bold text-slate-700">$${parseFloat(p.transportCost || 0.40).toFixed(2)}</td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono">${formatDualCurrency(cr.base, 'SFT')}</td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono bg-amber-50/70">${formatDualCurrency(cr.profit, 'SFT', 'profit')}</td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono bg-indigo-50/70">${formatDualCurrency(cr.commission, 'SFT', 'commission')}</td>
-                        <td class="py-2.5 px-2 text-center align-middle font-mono bg-emerald-100/80 border-l border-r border-emerald-200">${formatDualCurrency(cr.final, 'SFT', 'final')}</td>
+                        ${costCells(cr, cat, p)}
                         ${!isPdf ? `
                         <td class="py-2.5 px-2 text-center align-middle no-print">
                             <div class="flex items-center justify-center gap-1">
@@ -2137,5 +2079,6 @@ Rules:
         };
     </script>
     <script type="module" src="tiles-pricing.js"></script>
+    <script type="module" src="landed-breakdown.js"></script>
 </body>
 </html>

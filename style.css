@@ -75,14 +75,14 @@ body {
         background-color: transparent !important;
     }
 
-    /* Jodi Front page active thake (Front view visible) tahole A4 Portrait hobe */
+    /* If the Front page is active (front view visible), print as A4 Portrait */
     #frontPageView:not(.hidden) ~ * {
         /* fallback */
     }
 }
 
-/* Javascript ba View toggle er upor base kore @page size dynamic korar jonno */
-/* By default Front page hole Portrait, Back page hole Landscape set hobe */
+/* Used to switch the @page size dynamically based on the view toggle */
+/* By default the Front page prints Portrait and the Back page prints Landscape */
 
 /* Common Print Table Settings */
 @media print {
